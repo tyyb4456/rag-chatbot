@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+  --font-mono: "DM Mono", monospace;
+
+  --color-surface-0: #0d0e14;
+  --color-surface-1: #13141c;
+  --color-surface-2: #1a1b26;
+  --color-surface-3: #22243a;
+
+  --color-accent: #6e8cff;
+  --color-accent-dim: #3d54c7;
+  --color-accent-glow: rgba(110, 140, 255, 0.18);
+
+  --color-bot-bubble: #1e2035;
+  --color-user-bubble: #1c3357;
+
+  --color-text-primary: #e8eaf2;
+  --color-text-secondary: #8b8fa8;
+  --color-text-muted: #555870;
+
+  --color-border: rgba(255, 255, 255, 0.07);
+  --color-border-active: rgba(110, 140, 255, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--color-surface-0);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-3);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* Markdown content styles inside chat bubbles */
+.prose-chat p {
+  margin: 0 0 0.5rem 0;
+  line-height: 1.65;
+}
+.prose-chat p:last-child {
+  margin-bottom: 0;
+}
+.prose-chat ul,
+.prose-chat ol {
+  margin: 0.4rem 0 0.4rem 1.2rem;
+  padding: 0;
+}
+.prose-chat li {
+  margin-bottom: 0.2rem;
+  line-height: 1.6;
+}
+.prose-chat strong {
+  color: #c8d0ff;
+  font-weight: 600;
+}
+.prose-chat em {
+  color: var(--color-text-secondary);
+}
+.prose-chat code {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  color: #a8c0ff;
+}
+.prose-chat pre {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  margin: 0.5rem 0;
+}
+.prose-chat pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.83em;
+  color: #c8d8ff;
+}
+.prose-chat h1,
+.prose-chat h2,
+.prose-chat h3 {
+  color: #c8d0ff;
+  margin: 0.6rem 0 0.3rem;
+  font-weight: 600;
+}
+.prose-chat a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-chat blockquote {
+  border-left: 3px solid var(--color-accent-dim);
+  margin: 0.5rem 0;
+  padding-left: 0.75rem;
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+/* Typing indicator animation */
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+.typing-dot:nth-child(1) { animation: blink 1.2s infinite 0s; }
+.typing-dot:nth-child(2) { animation: blink 1.2s infinite 0.2s; }
+.typing-dot:nth-child(3) { animation: blink 1.2s infinite 0.4s; }
+
+/* Message fade-in */
+@keyframes message-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-in {
+  animation: message-in 0.25s ease-out forwards;
+}
+
+/* Pulse glow on send button */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(110, 140, 255, 0); }
+  50% { box-shadow: 0 0 12px 3px rgba(110, 140, 255, 0.3); }
+}

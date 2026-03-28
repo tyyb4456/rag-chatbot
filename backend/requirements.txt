@@ -1,0 +1,30 @@
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+python-dotenv==1.0.1
+pydantic==2.10.3
+
+
+langchain-text-splitters==0.3.4
+
+
+# Google Gemini (LLM + embeddings)
+langchain-google-genai==2.0.8
+google-generativeai==0.8.3
+
+# Pinecone vector store  ← replaces faiss-cpu
+pinecone==6.0.0
+langchain-pinecone==0.2.13
+
+# Document loaders
+pypdf==5.1.0
+docx2txt==0.8
+
+
+fastapi 
+uvicorn
+langchain 
+langchain-core l
+langchain-community
+langchain-pinecone
+langchain-google-genai
+langgraph

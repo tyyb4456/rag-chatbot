@@ -1,0 +1,24 @@
+### mongoDB commands
+
+to create a new database or to use existing --> use <db_name>
+to create a collection in a db and insert something in a exiting or new collection --> db.<coll_name>.insertOne({name:"tayyab" , age :12})
+to see my collection -- > db.<coll_name>.find()
+to see a single field in a collection --> db.<coll_name>.findOne()
+
+to update a document in a collection --> db.<coll_name>.updateOne({name:"tayyab"},{$set:{idcards:{haspancard:false , hascard:true}}}) # id card is a field if it exits it update otherwise created and has own documents (so nested document)
+
+to add nested document in a nested dosument --> db.students.updateOne(
+  { name: "tayyab" }, 
+  { $set: { "idcards.details": { issueby: "university", validity: "2025" } } }
+);
+
+to update all the documents in a collection --> db.<coll_name>.updateMany({},{$set: {hobbies:{"anime" ,"cooking"]}})
+
+to search that the students with cooking hobby --> db.students.find({hobbies:"cooking"}) --> .count()
+
+to searc based on nested document --> db.<coll_name>.find({"idcards.hascard":true})
+
+
+gcloud auth login
+gcloud config set project [PROJECT_ID]
+npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch  haha 😂 
